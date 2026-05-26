@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FrictionGraph · Findings</title>
+    <link rel="stylesheet" href="assets/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <div class="brand">
+          <div class="brand-mark">FrictionGraph</div>
+          <div class="brand-sub">Findings</div>
+        </div>
+        <nav class="site-nav">
+          <a data-nav href="index.html">Home</a>
+          <a data-nav href="method.html">Method</a>
+          <a data-nav href="findings.html">Findings</a>
+          <a data-nav href="case-2024-03-29.html">Case Study</a>
+          <a data-nav href="dashboard.html">Dashboard</a>
+          <a data-nav href="about.html">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="site-shell">
+        <section class="section">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">What emerged from six months of data</div>
+              <h1>Three layers of market structure became visible.</h1>
+            </div>
+          </div>
+          <p class="section-copy">
+            The first large scan showed that FX friction is not random noise. It has a recurring structural layer, a day-level
+            width layer, and a chain-attribution layer. Once additional cross pairs were added, the dominant block on the strongest
+            day changed from a simple single-loop interpretation into a richer multi-chain pattern.
+          </p>
+        </section>
+
+        <section class="section grid-3">
+          <article class="panel">
+            <div class="section-kicker">Finding 1</div>
+            <h3>Structural background is real</h3>
+            <p>
+              The first explorers showed strong recurring intraday and time-of-week behavior. That pushed the project away from
+              absolute spike ranking and toward separating structural time from non-structural time.
+            </p>
+          </article>
+          <article class="panel">
+            <div class="section-kicker">Finding 2</div>
+            <h3>Daily width beats single worst-case points</h3>
+            <p>
+              Day-level features such as <span class="codeish">sum_rmsd</span> and <span class="codeish">gap</span> do a better job
+              of ranking interesting days than simply asking which single minute was most extreme.
+            </p>
+          </article>
+          <article class="panel">
+            <div class="section-kicker">Finding 3</div>
+            <h3>Cross-pair expansion unlocked new blocks</h3>
+            <p>
+              After adding CAD/CHF/SGD/EUR crosses, the dominant story on the standout day shifted toward CHF-SGD-linked loops,
+              suggesting the old universe had been hiding meaningful structure.
+            </p>
+          </article>
+        </section>
+
+        <section class="section grid-2">
+          <article class="panel">
+            <div class="section-kicker">Feature Lens</div>
+            <h3>Daily width ranking</h3>
+            <p>
+              The daily-width view screens for days whose non-structural chain behavior expands materially. In the first Tableau workbench,
+              one day stood out clearly above the rest:
+            </p>
+            <p class="chip codeish">2024-03-29</p>
+            <p>
+              That day remained visible in both the line ranking and the <span class="codeish">gap vs sum_rmsd</span> scatter,
+              making it a robust candidate rather than a one-chart accident.
+            </p>
+          </article>
+
+          <article class="panel">
+            <div class="section-kicker">Block Lens</div>
+            <h3>Chain-level attribution</h3>
+            <p>
+              Sorting the single-day chain table by <span class="codeish">Rmsd</span> and <span class="codeish">Mean Friction</span>
+              showed that CHF-SGD-linked triangles repeatedly dominated the top rows, often with EUR, JPY, or USD as the third participant.
+            </p>
+          </article>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Local artifacts</div>
+              <h2>Current analysis outputs inside the project.</h2>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <article class="panel">
+              <h3>HTML reports</h3>
+              <ul class="cards-list">
+                <li><a href="../reports/all_triangle_chains.html">All triangle chains explorer</a></li>
+                <li><a href="../reports/temporal_pattern_report.html">Temporal pattern report</a></li>
+                <li><a href="../reports/friction_weekly_explorer.html">Weekly explorer prototype</a></li>
+              </ul>
+            </article>
+
+            <article class="panel">
+              <h3>CSV exports for workbench analysis</h3>
+              <ul class="cards-list">
+                <li><a href="../reports/powerbi_exports/daily_width_features.csv">daily_width_features.csv</a></li>
+                <li><a href="../reports/powerbi_exports/chain_day_features.csv">chain_day_features.csv</a></li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          Findings page. The next step is to turn the strongest day into a readable case study, rather than leaving it as a raw outlier point.
+        </footer>
+      </div>
+    </main>
+
+    <script src="assets/main.js"></script>
+  </body>
+  </html>

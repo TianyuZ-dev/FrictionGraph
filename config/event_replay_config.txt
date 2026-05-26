@@ -1,0 +1,13 @@
+[replay:us_china_tariff_shock_apr02]
+event_window_name = us_china_tariff_shock
+anchor = 2025-04-02T13:30:00Z
+pre_hours = 12
+post_hours = 48
+step_seconds = 60
+
+[replay:baseline_calm_window_2_replay]
+event_window_name = baseline_calm_window_2
+anchor = 2025-03-20T12:00:00Z
+pre_hours = 12
+post_hours = 48
+step_seconds = 60

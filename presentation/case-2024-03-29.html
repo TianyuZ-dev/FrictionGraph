@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FrictionGraph · Case Study · 2024-03-29</title>
+    <link rel="stylesheet" href="assets/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <div class="brand">
+          <div class="brand-mark">FrictionGraph</div>
+          <div class="brand-sub">Case Study · 2024-03-29</div>
+        </div>
+        <nav class="site-nav">
+          <a data-nav href="index.html">Home</a>
+          <a data-nav href="method.html">Method</a>
+          <a data-nav href="findings.html">Findings</a>
+          <a data-nav href="case-2024-03-29.html">Case Study</a>
+          <a data-nav href="dashboard.html">Dashboard</a>
+          <a data-nav href="about.html">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="site-shell">
+        <section class="hero">
+          <div class="hero-panel">
+            <div class="eyebrow">Case Study</div>
+            <h1>March 29, 2024 became the first convincing double-high day.</h1>
+            <p class="hero-copy">
+              The day stands out not because one single chain spiked once, but because two different daily features both
+              isolated it, and the chain table showed a coherent block-level structure rather than a lone loop accident.
+            </p>
+          </div>
+          <aside class="hero-panel hero-side">
+            <div class="metric-stack">
+              <div class="metric-card">
+                <div class="metric-label">Date</div>
+                <div class="metric-value codeish">2024-03-29</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">sum_rmsd</div>
+                <div class="metric-value codeish">0.008641</div>
+                <div class="metric-note">Highest or near-highest daily width in the first 6-month ranking.</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">gap</div>
+                <div class="metric-value codeish">0.0010689</div>
+                <div class="metric-note">Chain means were also widely separated on the same day.</div>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="section grid-sidebar">
+          <article class="panel">
+            <div class="section-kicker">Why this day matters</div>
+            <h2>The same day wins in both views.</h2>
+            <p>
+              The line chart flagged <span class="codeish">2024-03-29</span> as a daily-width outlier, and the
+              <span class="codeish">gap vs sum_rmsd</span> scatter placed it in the isolated upper-right corner. That means the day
+              was unusual in both internal instability and cross-chain divergence.
+            </p>
+            <ul class="cards-list">
+              <li>It is not just a one-minute spike story.</li>
+              <li>It is not just a single-loop stale-quote story.</li>
+              <li>It is a day-level structure story with chain-group attribution.</li>
+            </ul>
+          </article>
+
+          <aside class="panel">
+            <div class="section-kicker">Local references</div>
+            <ul class="cards-list">
+              <li><a href="../reports/powerbi_exports/daily_width_features.csv">daily_width_features.csv</a></li>
+              <li><a href="../reports/powerbi_exports/chain_day_features.csv">chain_day_features.csv</a></li>
+              <li><a href="../reports/all_triangle_chains.html">All triangle chains explorer</a></li>
+            </ul>
+          </aside>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Chain decomposition</div>
+              <h2>The strongest chains were not just one familiar loop.</h2>
+            </div>
+          </div>
+
+          <div class="panel table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank by Rmsd</th>
+                  <th>Chain</th>
+                  <th>Rmsd</th>
+                  <th>Mean Friction</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td class="codeish">EUR -&gt; CHF -&gt; SGD -&gt; EUR</td>
+                  <td class="codeish">0.000553</td>
+                  <td class="codeish">-0.001123</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td class="codeish">JPY -&gt; CHF -&gt; SGD -&gt; JPY</td>
+                  <td class="codeish">0.000531</td>
+                  <td class="codeish">-0.001016</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td class="codeish">USD -&gt; CHF -&gt; SGD -&gt; USD</td>
+                  <td class="codeish">0.000517</td>
+                  <td class="codeish">-0.001051</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td class="codeish">EUR -&gt; SGD -&gt; CHF -&gt; EUR</td>
+                  <td class="codeish">0.000406</td>
+                  <td class="codeish">-0.001065</td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td class="codeish">EUR -&gt; SGD -&gt; JPY -&gt; EUR</td>
+                  <td class="codeish">0.000375</td>
+                  <td class="codeish">-0.000452</td>
+                </tr>
+                <tr>
+                  <td>6</td>
+                  <td class="codeish">EUR -&gt; JPY -&gt; SGD -&gt; EUR</td>
+                  <td class="codeish">0.000372</td>
+                  <td class="codeish">-0.000695</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section grid-2">
+          <article class="panel">
+            <div class="section-kicker">Interpretation</div>
+            <h3>A CHF-SGD-centered block, not a one-chain anomaly.</h3>
+            <p>
+              The strongest rows repeatedly involve <span class="codeish">CHF</span> and <span class="codeish">SGD</span>,
+              while <span class="codeish">EUR</span>, <span class="codeish">JPY</span>, and <span class="codeish">USD</span> rotate as
+              the third participant. That means the day is better described as a block-level stress episode than as a
+              simple single-loop malfunction.
+            </p>
+          </article>
+
+          <article class="panel">
+            <div class="section-kicker">Macro context</div>
+            <h3>Why this might make sense</h3>
+            <p>
+              The date sits in a fragile macro window: strong yen intervention signaling, the post-SNB-cut CHF regime,
+              and holiday-thinned quarter-end liquidity. The project does not claim causality, but the market structure signal
+              aligns with a plausible stressed regime.
+            </p>
+          </article>
+        </section>
+
+        <footer class="site-footer">
+          Case study one. The current presentation intentionally keeps the interpretation cautious: the signal is strong, the chain attribution is real, and the macro narrative is plausible, but causality is not overstated.
+        </footer>
+      </div>
+    </main>
+
+    <script src="assets/main.js"></script>
+  </body>
+  </html>

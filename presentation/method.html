@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FrictionGraph · Method</title>
+    <link rel="stylesheet" href="assets/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <div class="brand">
+          <div class="brand-mark">FrictionGraph</div>
+          <div class="brand-sub">Method</div>
+        </div>
+        <nav class="site-nav">
+          <a data-nav href="index.html">Home</a>
+          <a data-nav href="method.html">Method</a>
+          <a data-nav href="findings.html">Findings</a>
+          <a data-nav href="case-2024-03-29.html">Case Study</a>
+          <a data-nav href="dashboard.html">Dashboard</a>
+          <a data-nav href="about.html">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="site-shell">
+        <section class="section">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Pipeline</div>
+              <h1>How FrictionGraph turns raw ticks into structure.</h1>
+            </div>
+          </div>
+          <p class="section-copy">
+            The system does not force perfectly synchronized snapshots. For any analysis time
+            <span class="codeish">t</span>, it reconstructs the latest-known market state by taking the most recent
+            available quote at or before <span class="codeish">t</span> for each instrument, then builds a directed FX graph and
+            scores closed loops.
+          </p>
+        </section>
+
+        <section class="section grid-sidebar">
+          <article class="panel">
+            <div class="section-kicker">Processing Steps</div>
+            <div class="process">
+              <div class="process-step">
+                <div class="step-index">1</div>
+                <div class="step-copy">
+                  <h3>Ingest raw tick history</h3>
+                  <p>FX and proxy instruments are downloaded from Dukascopy, written as Parquet, and exposed through a local DuckDB view.</p>
+                </div>
+              </div>
+              <div class="process-step">
+                <div class="step-index">2</div>
+                <div class="step-copy">
+                  <h3>Reconstruct latest-known state</h3>
+                  <p>At each replay minute, the engine queries the most recent tick before analysis time for each edge candidate.</p>
+                </div>
+              </div>
+              <div class="process-step">
+                <div class="step-index">3</div>
+                <div class="step-copy">
+                  <h3>Build directed triangular loops</h3>
+                  <p>Bid/ask directions are mapped into tradeable loop legs, and all valid directed triangles are enumerated.</p>
+                </div>
+              </div>
+              <div class="process-step">
+                <div class="step-index">4</div>
+                <div class="step-copy">
+                  <h3>Convert to friction form</h3>
+                  <p>Each raw cycle score is normalized to <span class="codeish">-abs(raw_score)</span>, so more negative values correspond to stronger inconsistency.</p>
+                </div>
+              </div>
+              <div class="process-step">
+                <div class="step-index">5</div>
+                <div class="step-copy">
+                  <h3>Aggregate to day-level width features</h3>
+                  <p>Non-structural minutes are aggregated into daily descriptors such as <span class="codeish">sum_rmsd</span> and <span class="codeish">gap</span>.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="panel">
+            <div class="section-kicker">Feature Definitions</div>
+            <h3>Current day-level feature set</h3>
+            <p><span class="inline-stat codeish">sum_rmsd</span> Sum of per-chain RMSD values across non-structural minutes of a given day.</p>
+            <p><span class="inline-stat codeish">gap</span> Difference between the largest chain daily mean and the smallest chain daily mean, again using non-structural minutes only.</p>
+            <div class="callout">
+              <strong>Structural-time rule, first version</strong>
+              <p>Minutes are marked structural and excluded from daily-width features when they occur on weekends, or on workdays at or after <span class="codeish">20:00 UTC</span>.</p>
+            </div>
+          </aside>
+        </section>
+
+        <section class="section grid-2">
+          <article class="panel">
+            <div class="section-kicker">Why Graphs</div>
+            <h3>Triangular loops expose implied-vs-direct tension.</h3>
+            <p>
+              A directly quoted pair and its implied cross-route should not drift too far apart. When several related loops
+              widen together, the result looks less like a single stale quote and more like a structural stress episode.
+            </p>
+            <p class="codeish">EUR/JPY ≈ EUR/USD × USD/JPY</p>
+          </article>
+
+          <article class="panel">
+            <div class="section-kicker">What the model is not</div>
+            <h3>Not an execution simulator.</h3>
+            <p>
+              The project does not require path legs to be strictly time-ordered along a trade route. It is designed as a
+              friction-discovery engine, not a literal high-frequency arbitrage executor.
+            </p>
+          </article>
+        </section>
+
+        <footer class="site-footer">
+          Method page. The next step in the presentation layer is to connect this pipeline explanation to the daily-width results and the March 29 case.
+        </footer>
+      </div>
+    </main>
+
+    <script src="assets/main.js"></script>
+  </body>
+  </html>

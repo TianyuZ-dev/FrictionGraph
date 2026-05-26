@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local data and databases
+data/
+data_lake/
+*.duckdb
+*.db
+*.parquet
+
+# Generated reports / exports
+reports/
+logs/
+
+# OS/editor files
+.DS_Store
+.idea/
+.vscode/
+

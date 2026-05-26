@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FrictionGraph</title>
+    <link rel="stylesheet" href="assets/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <div class="brand">
+          <div class="brand-mark">FrictionGraph</div>
+          <div class="brand-sub">A research prototype for detecting structural market imbalance from FX triangular friction.</div>
+        </div>
+        <nav class="site-nav">
+          <a data-nav href="index.html">Home</a>
+          <a data-nav href="method.html">Method</a>
+          <a data-nav href="findings.html">Findings</a>
+          <a data-nav href="case-2024-03-29.html">Case Study</a>
+          <a data-nav href="dashboard.html">Dashboard</a>
+          <a data-nav href="about.html">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="site-shell">
+        <section class="hero">
+          <div class="hero-panel">
+            <div class="eyebrow">FX Graph Research Prototype</div>
+            <h1>Detecting structural imbalance before it becomes a simple headline.</h1>
+            <p class="hero-copy">
+              FrictionGraph reconstructs the latest-known market state from raw FX tick data,
+              builds directed triangular currency loops, and measures how far those loops drift
+              from internal consistency. Instead of treating every friction reading as an isolated spike,
+              the project studies how chain-level stress widens, clusters, and reorders across time.
+            </p>
+            <div class="hero-actions">
+              <a class="button" href="case-2024-03-29.html">Read the March 29 case</a>
+              <a class="button secondary" href="findings.html">See the findings</a>
+            </div>
+          </div>
+
+          <aside class="hero-panel hero-side">
+            <div>
+              <div class="section-kicker">Current Research Shape</div>
+              <div class="metric-stack">
+                <div class="metric-card">
+                  <div class="metric-label">Universe</div>
+                  <div class="metric-value">32</div>
+                  <div class="metric-note">Directed triangular chains after expanding the cross-pair set.</div>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-label">Primary Day</div>
+                  <div class="metric-value codeish">2024-03-29</div>
+                  <div class="metric-note">The strongest day in both daily width and chain-divergence views.</div>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-label">Daily Features</div>
+                  <div class="metric-value codeish">sum_rmsd + gap</div>
+                  <div class="metric-note">Used to screen for unusually wide non-structural market days.</div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">What This Project Actually Does</div>
+              <h2>Not a trading bot. A market-structure microscope.</h2>
+            </div>
+          </div>
+          <p class="section-copy">
+            The project does not assume that public news can be traded directly in a semi-strong market.
+            Instead, it starts from market-side imbalance, identifies when currency loops become unusually wide,
+            and then asks which chain groups are actually responsible. The point is to surface structural stress,
+            not to pretend every anomaly is instantly monetizable.
+          </p>
+
+          <div class="grid-3 section">
+            <article class="panel">
+              <h3>Raw Tick First</h3>
+              <p>
+                The underlying source of truth is raw Dukascopy tick data stored as Parquet and queried through DuckDB.
+                Each analysis point reconstructs the latest-known quote at or before analysis time.
+              </p>
+            </article>
+            <article class="panel">
+              <h3>Chain-Level Friction</h3>
+              <p>
+                Friction is computed on directed triangular loops using tradeable bid/ask paths. This exposes where
+                directly quoted loops drift away from their implied cross relationships.
+              </p>
+            </article>
+            <article class="panel">
+              <h3>Daily Width Features</h3>
+              <p>
+                Non-structural minutes are aggregated into daily features such as <span class="codeish">sum_rmsd</span>
+                and <span class="codeish">gap</span>, which help separate broad stress days from normal background structure.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Three Core Findings</div>
+              <h2>What emerged after expanding the chain universe.</h2>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <article class="panel">
+              <h3>Daily structure is not random</h3>
+              <p>
+                The first 6-month scan showed strong recurring structure. Structural time, especially weekend carryover
+                and late-day UTC behavior, contributes a large regular background that must be treated separately.
+              </p>
+            </article>
+            <article class="panel">
+              <h3>Worst-case views were hiding information</h3>
+              <p>
+                The earlier universe overemphasized a small set of loops. After adding cross pairs, a broader set of
+                blocks appeared, and the strongest day-level signals were no longer reducible to one chain.
+              </p>
+            </article>
+            <article class="panel">
+              <h3>March 29 became a real case</h3>
+              <p>
+                Once the width features and chain decomposition were aligned, <span class="codeish">2024-03-29</span>
+                stood out as a double-high day with a strong CHF-SGD-centered structural pattern.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Artifacts</div>
+              <h2>Current outputs and local reports.</h2>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <article class="panel">
+              <h3>Core report links</h3>
+              <ul class="cards-list">
+                <li><a href="../reports/all_triangle_chains.html">All triangle chains explorer</a></li>
+                <li><a href="../reports/friction_explorer.html">Minute explorer prototype</a></li>
+                <li><a href="../reports/friction_weekly_explorer.html">Weekly explorer prototype</a></li>
+                <li><a href="../reports/temporal_pattern_report.html">Temporal pattern report</a></li>
+              </ul>
+            </article>
+            <article class="panel">
+              <h3>Daily feature exports</h3>
+              <ul class="cards-list">
+                <li><a href="../reports/powerbi_exports/daily_width_features.csv">daily_width_features.csv</a></li>
+                <li><a href="../reports/powerbi_exports/chain_day_features.csv">chain_day_features.csv</a></li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          FrictionGraph presentation layer. This site is a narrative front-end for a local research pipeline built on raw FX tick data, graph reconstruction, and daily chain-width analysis.
+        </footer>
+      </div>
+    </main>
+
+    <script src="assets/main.js"></script>
+  </body>
+  </html>

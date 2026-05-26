@@ -1,0 +1,17 @@
+[window:baseline_calm_window_1]
+category = baseline
+start = 2025-03-05T00:00:00Z
+end = 2025-03-12T00:00:00Z
+instruments = EUR/USD, USD/JPY, EUR/JPY, USD/CNH, USD/CAD, USD/SGD, USD/CHF, SGD/JPY, XAU/USD
+
+[window:baseline_calm_window_2]
+category = baseline
+start = 2025-03-19T00:00:00Z
+end = 2025-03-26T00:00:00Z
+instruments = EUR/USD, USD/JPY, EUR/JPY, USD/CNH, USD/CAD, USD/SGD, USD/CHF, SGD/JPY, XAU/USD
+
+[window:us_china_tariff_shock]
+category = event
+start = 2025-04-02T00:00:00Z
+end = 2025-04-09T00:00:00Z
+instruments = EUR/USD, USD/JPY, EUR/JPY, USD/CNH, USD/CAD, USD/SGD, USD/CHF, SGD/JPY, XAU/USD

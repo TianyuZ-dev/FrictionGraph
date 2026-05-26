@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FrictionGraph · About</title>
+    <link rel="stylesheet" href="assets/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <div class="brand">
+          <div class="brand-mark">FrictionGraph</div>
+          <div class="brand-sub">About and future work</div>
+        </div>
+        <nav class="site-nav">
+          <a data-nav href="index.html">Home</a>
+          <a data-nav href="method.html">Method</a>
+          <a data-nav href="findings.html">Findings</a>
+          <a data-nav href="case-2024-03-29.html">Case Study</a>
+          <a data-nav href="dashboard.html">Dashboard</a>
+          <a data-nav href="about.html">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="site-shell">
+        <section class="section">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Project intent</div>
+              <h1>A research-first portfolio project, not a finished platform.</h1>
+            </div>
+          </div>
+          <p class="section-copy">
+            FrictionGraph is being developed as a research and portfolio project. The goal is not to ship a full production
+            monitoring platform immediately, but to demonstrate an end-to-end way of thinking about market structure:
+            raw data ingestion, graph-based feature construction, structural filtering, anomaly ranking, and interpretable
+            chain-level attribution.
+          </p>
+        </section>
+
+        <section class="section grid-2">
+          <article class="panel">
+            <div class="section-kicker">What exists today</div>
+            <ul class="cards-list">
+              <li>Raw FX tick data stored in Parquet and queried through DuckDB.</li>
+              <li>Triangle enumeration over an expanded cross-pair universe.</li>
+              <li>Daily width features built on non-structural minutes.</li>
+              <li>Local HTML prototypes and Tableau workbench views.</li>
+            </ul>
+          </article>
+
+          <article class="panel">
+            <div class="section-kicker">What comes next</div>
+            <ul class="cards-list">
+              <li>More polished narrative cases beyond <span class="codeish">2024-03-29</span>.</li>
+              <li>Cleaner multi-page website visuals with curated charts instead of raw workbench screens.</li>
+              <li>Potential future integration with a local news-structuring system.</li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="section panel">
+          <div class="section-kicker">ANAS direction</div>
+          <h2>Future fit with news structure</h2>
+          <p>
+            The longer-term idea is not to predict markets from headlines alone, but to let market-side friction first identify
+            where a structure becomes abnormal, then let a separate news-structuring model interpret what kind of event block may
+            be responsible. In that future setup, FrictionGraph becomes the market-side detector and the news layer becomes the explanation layer.
+          </p>
+        </section>
+
+        <footer class="site-footer">
+          About page. This project is intended to show research design, engineering judgment, and narrative clarity rather than a finished production system.
+        </footer>
+      </div>
+    </main>
+
+    <script src="assets/main.js"></script>
+  </body>
+  </html>

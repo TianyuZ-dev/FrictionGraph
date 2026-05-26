@@ -1,0 +1,6 @@
+[dataset:fx_2024_2025]
+start = 2025-01-01T00:00:00Z
+end = 2026-01-01T00:00:00Z
+chunk_days = 1
+output_root = data_lake/fx_ticks
+instruments = EUR/USD, USD/JPY, EUR/JPY, USD/CNH, USD/CAD, USD/SGD, USD/CHF, SGD/JPY, CAD/CHF, CAD/JPY, CHF/JPY, CHF/SGD, EUR/CAD, EUR/CHF, EUR/SGD, XAU/USD
